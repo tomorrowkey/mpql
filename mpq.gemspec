@@ -1,0 +1,22 @@
+# frozen_string_literal: true
+
+require_relative "lib/mpq/version"
+
+Gem::Specification.new do |spec|
+  spec.name = "mpq"
+  spec.version = Mpq::VERSION
+  spec.authors = ["tomorrowkey"]
+  spec.summary = "CLI tool for MixPanel Query API"
+  spec.description = "A command-line tool to execute MixPanel Query API requests. Designed for both human users and AI agents."
+  spec.homepage = "https://github.com/tomorrowkey/mpq"
+  spec.license = "MIT"
+  spec.required_ruby_version = ">= 3.0.0"
+
+  spec.files = Dir["lib/**/*", "exe/*", "LICENSE.txt", "README.md"]
+  spec.bindir = "exe"
+  spec.executables = ["mpq"]
+  spec.require_paths = ["lib"]
+
+  spec.add_dependency "thor", "~> 1.3"
+  spec.add_dependency "terminal-table", "~> 3.0"
+end
