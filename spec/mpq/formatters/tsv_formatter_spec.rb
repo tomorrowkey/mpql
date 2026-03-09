@@ -25,7 +25,7 @@ RSpec.describe Mpq::Formatters::TsvFormatter do
       let(:data) do
         {
           "data" => {
-            "series" => ["2026-03-01", "2026-03-02"],
+            "series" => %w[2026-03-01 2026-03-02],
             "values" => {
               "Chrome" => { "2026-03-01" => 100, "2026-03-02" => 120 },
               "Firefox" => { "2026-03-01" => 50, "2026-03-02" => 60 }

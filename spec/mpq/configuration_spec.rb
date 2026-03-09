@@ -8,7 +8,8 @@ RSpec.describe Mpq::Configuration do
 
   describe "defaults" do
     it "has nil credentials by default" do
-      stub_const("ENV", ENV.to_h.except("MIXPANEL_USERNAME", "MIXPANEL_SECRET", "MIXPANEL_PROJECT_ID", "MIXPANEL_REGION"))
+      stub_const("ENV",
+                 ENV.to_h.except("MIXPANEL_USERNAME", "MIXPANEL_SECRET", "MIXPANEL_PROJECT_ID", "MIXPANEL_REGION"))
       config = described_class.new
       expect(config.username).to be_nil
       expect(config.secret).to be_nil
@@ -86,11 +87,11 @@ RSpec.describe Mpq::Configuration do
   describe "ENV loading" do
     it "loads credentials from environment variables" do
       stub_const("ENV", ENV.to_h.merge(
-        "MIXPANEL_USERNAME" => "env_user",
-        "MIXPANEL_SECRET" => "env_secret",
-        "MIXPANEL_PROJECT_ID" => "env_123",
-        "MIXPANEL_REGION" => "eu"
-      ))
+                          "MIXPANEL_USERNAME" => "env_user",
+                          "MIXPANEL_SECRET" => "env_secret",
+                          "MIXPANEL_PROJECT_ID" => "env_123",
+                          "MIXPANEL_REGION" => "eu"
+                        ))
       config = described_class.new
       expect(config.username).to eq("env_user")
       expect(config.secret).to eq("env_secret")
@@ -103,12 +104,13 @@ RSpec.describe Mpq::Configuration do
     it "loads credentials from ~/.mpq.yml" do
       allow(File).to receive(:exist?).with(File.expand_path("~/.mpq.yml")).and_return(true)
       allow(YAML).to receive(:safe_load_file).and_return({
-        "username" => "file_user",
-        "secret" => "file_secret",
-        "project_id" => 456,
-        "region" => "in"
-      })
-      stub_const("ENV", ENV.to_h.except("MIXPANEL_USERNAME", "MIXPANEL_SECRET", "MIXPANEL_PROJECT_ID", "MIXPANEL_REGION"))
+                                                           "username" => "file_user",
+                                                           "secret" => "file_secret",
+                                                           "project_id" => 456,
+                                                           "region" => "in"
+                                                         })
+      stub_const("ENV",
+                 ENV.to_h.except("MIXPANEL_USERNAME", "MIXPANEL_SECRET", "MIXPANEL_PROJECT_ID", "MIXPANEL_REGION"))
 
       config = described_class.new
       expect(config.username).to eq("file_user")
@@ -120,9 +122,9 @@ RSpec.describe Mpq::Configuration do
     it "ENV overrides config file values" do
       allow(File).to receive(:exist?).with(File.expand_path("~/.mpq.yml")).and_return(true)
       allow(YAML).to receive(:safe_load_file).and_return({
-        "username" => "file_user",
-        "secret" => "file_secret"
-      })
+                                                           "username" => "file_user",
+                                                           "secret" => "file_secret"
+                                                         })
       stub_const("ENV", ENV.to_h.merge(
         "MIXPANEL_USERNAME" => "env_user"
       ).except("MIXPANEL_SECRET", "MIXPANEL_PROJECT_ID", "MIXPANEL_REGION"))

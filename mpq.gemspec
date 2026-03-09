@@ -7,7 +7,8 @@ Gem::Specification.new do |spec|
   spec.version = Mpq::VERSION
   spec.authors = ["tomorrowkey"]
   spec.summary = "CLI tool for MixPanel Query API"
-  spec.description = "A command-line tool to execute MixPanel Query API requests. Designed for both human users and AI agents."
+  spec.description = "A command-line tool to execute MixPanel Query API requests. " \
+                     "Designed for both human users and AI agents."
   spec.homepage = "https://github.com/tomorrowkey/mpq"
   spec.license = "MIT"
   spec.required_ruby_version = ">= 3.0.0"
@@ -17,6 +18,7 @@ Gem::Specification.new do |spec|
   spec.executables = ["mpq"]
   spec.require_paths = ["lib"]
 
-  spec.add_dependency "thor", "~> 1.3"
   spec.add_dependency "terminal-table", "~> 3.0"
+  spec.add_dependency "thor", "~> 1.3"
+  spec.metadata["rubygems_mfa_required"] = "true"
 end

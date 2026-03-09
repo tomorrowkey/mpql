@@ -25,7 +25,7 @@ module Mpq
       def build_from_array(data)
         return [nil, []] if data.empty?
 
-        if data.all? { |item| item.is_a?(Hash) }
+        if data.all?(Hash)
           headers = data.flat_map(&:keys).uniq
           rows = data.map { |item| headers.map { |h| item[h] } }
           [headers, rows]
@@ -129,7 +129,7 @@ module Mpq
           when Hash
             result.merge!(flatten_hash(value, full_key))
           when Array
-            if value.all? { |v| v.is_a?(Hash) }
+            if value.all?(Hash)
               value.each_with_index do |item, i|
                 result.merge!(flatten_hash(item, "#{full_key}.#{i}"))
               end

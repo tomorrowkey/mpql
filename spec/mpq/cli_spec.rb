@@ -103,7 +103,7 @@ RSpec.describe Mpq::CLI do
   describe "insights" do
     it "calls client.insights with bookmark_id" do
       expect(client).to receive(:insights).with(
-        bookmark_id: 67890
+        bookmark_id: 67_890
       ).and_return({ "series" => {} })
 
       run_cli("insights", "--bookmark-id", "67890")
