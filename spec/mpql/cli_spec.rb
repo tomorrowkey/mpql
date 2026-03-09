@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
-RSpec.describe Mpq::CLI do
-  let(:client) { instance_double(Mpq::Client) }
+RSpec.describe Mpql::CLI do
+  let(:client) { instance_double(Mpql::Client) }
   let(:segmentation_response) do
     {
       "data" => {
@@ -12,8 +12,8 @@ RSpec.describe Mpq::CLI do
   end
 
   before do
-    allow(Mpq::Client).to receive(:new).and_return(client)
-    config = Mpq.configuration
+    allow(Mpql::Client).to receive(:new).and_return(client)
+    config = Mpql.configuration
     config.username = "test_user"
     config.secret = "test_secret"
     config.project_id = "12345"
@@ -133,7 +133,7 @@ RSpec.describe Mpq::CLI do
   describe "version" do
     it "outputs the version" do
       result = run_cli("version")
-      expect(result.strip).to eq(Mpq::VERSION)
+      expect(result.strip).to eq(Mpql::VERSION)
     end
   end
 
@@ -142,7 +142,7 @@ RSpec.describe Mpq::CLI do
       allow(client).to receive(:cohorts).and_return([])
 
       run_cli("cohorts", "--region", "eu")
-      expect(Mpq.configuration.region).to eq("eu")
+      expect(Mpql.configuration.region).to eq("eu")
     end
   end
 
@@ -151,26 +151,26 @@ RSpec.describe Mpq::CLI do
       allow(client).to receive(:cohorts).and_return([])
 
       run_cli("cohorts", "--project-id", "99999")
-      expect(Mpq.configuration.project_id).to eq("99999")
+      expect(Mpql.configuration.project_id).to eq("99999")
     end
   end
 
   describe "error handling" do
     it "outputs JSON error on AuthenticationError" do
-      allow(client).to receive(:cohorts).and_raise(Mpq::AuthenticationError, "HTTP 401: Unauthorized")
+      allow(client).to receive(:cohorts).and_raise(Mpql::AuthenticationError, "HTTP 401: Unauthorized")
 
       result = run_cli("cohorts")
       parsed = JSON.parse(result)
-      expect(parsed["error"]).to eq("Mpq::AuthenticationError")
+      expect(parsed["error"]).to eq("Mpql::AuthenticationError")
       expect(parsed["message"]).to include("401")
     end
 
     it "outputs JSON error on ApiError" do
-      allow(client).to receive(:cohorts).and_raise(Mpq::ApiError, "HTTP 500: Internal Server Error")
+      allow(client).to receive(:cohorts).and_raise(Mpql::ApiError, "HTTP 500: Internal Server Error")
 
       result = run_cli("cohorts")
       parsed = JSON.parse(result)
-      expect(parsed["error"]).to eq("Mpq::ApiError")
+      expect(parsed["error"]).to eq("Mpql::ApiError")
     end
   end
 end

@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-module Mpq
+module Mpql
   module Formatters
     class RowBuilder
       attr_reader :headers, :rows

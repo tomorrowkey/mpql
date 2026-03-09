@@ -1,8 +1,8 @@
 # frozen_string_literal: true
 
-RSpec.describe Mpq::Client do
+RSpec.describe Mpql::Client do
   let(:config) do
-    Mpq::Configuration.new.tap do |c|
+    Mpql::Configuration.new.tap do |c|
       c.username = "test_user"
       c.secret = "test_secret"
       c.project_id = "12345"
@@ -114,7 +114,7 @@ RSpec.describe Mpq::Client do
 
       expect do
         client.segmentation(event: "Test", from_date: "2026-03-01", to_date: "2026-03-09")
-      end.to raise_error(Mpq::AuthenticationError, /401/)
+      end.to raise_error(Mpql::AuthenticationError, /401/)
     end
 
     it "raises AuthenticationError on 403" do
@@ -124,7 +124,7 @@ RSpec.describe Mpq::Client do
 
       expect do
         client.segmentation(event: "Test", from_date: "2026-03-01", to_date: "2026-03-09")
-      end.to raise_error(Mpq::AuthenticationError, /403/)
+      end.to raise_error(Mpql::AuthenticationError, /403/)
     end
 
     it "raises ApiError on 500" do
@@ -134,7 +134,7 @@ RSpec.describe Mpq::Client do
 
       expect do
         client.segmentation(event: "Test", from_date: "2026-03-01", to_date: "2026-03-09")
-      end.to raise_error(Mpq::ApiError, /500/)
+      end.to raise_error(Mpql::ApiError, /500/)
     end
 
     it "handles non-JSON error responses" do
@@ -144,7 +144,7 @@ RSpec.describe Mpq::Client do
 
       expect do
         client.segmentation(event: "Test", from_date: "2026-03-01", to_date: "2026-03-09")
-      end.to raise_error(Mpq::ApiError, /502.*Bad Gateway/)
+      end.to raise_error(Mpql::ApiError, /502.*Bad Gateway/)
     end
   end
 

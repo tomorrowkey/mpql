@@ -1,8 +1,8 @@
 # frozen_string_literal: true
 
-require "mpq/formatters/tsv_formatter"
+require "mpql/formatters/tsv_formatter"
 
-RSpec.describe Mpq::Formatters::TsvFormatter do
+RSpec.describe Mpql::Formatters::TsvFormatter do
   describe "#render" do
     context "with Array of Hashes (cohorts)" do
       let(:data) do

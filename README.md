@@ -1,16 +1,16 @@
-# mpq
+# mpql
 
 A command-line tool to execute MixPanel Query API requests. Designed for both human users and AI agents.
 
 ## Installation
 
 ```
-gem install mpq
+gem install mpql
 ```
 
 ## Configuration
 
-Create `~/.mpq.yml`:
+Create `~/.mpql.yml`:
 
 ```yaml
 username: your-service-account-username
@@ -33,44 +33,44 @@ MIXPANEL_REGION=us
 ### Segmentation
 
 ```
-mpq segmentation --event "Signed Up" --from 7d --to today
-mpq segmentation --event "Page View" --from 2026-03-01 --to 2026-03-09 --on "properties.$browser" --unit day
-mpq segmentation --event "Purchase" --from 1m --to today --type unique --format tsv
+mpql segmentation --event "Signed Up" --from 7d --to today
+mpql segmentation --event "Page View" --from 2026-03-01 --to 2026-03-09 --on "properties.$browser" --unit day
+mpql segmentation --event "Purchase" --from 1m --to today --type unique --format tsv
 ```
 
 ### Funnels
 
 ```
-mpq funnels --funnel-id 12345 --from 7d --to today
-mpq funnels --funnel-id 12345 --from 2026-03-01 --to 2026-03-09 --on "properties.$os"
+mpql funnels --funnel-id 12345 --from 7d --to today
+mpql funnels --funnel-id 12345 --from 2026-03-01 --to 2026-03-09 --on "properties.$os"
 ```
 
 ### Retention
 
 ```
-mpq retention --from 30d --to today
-mpq retention --from 2026-02-01 --to 2026-03-09 --born-event "Signed Up" --event "Login"
+mpql retention --from 30d --to today
+mpql retention --from 2026-02-01 --to 2026-03-09 --born-event "Signed Up" --event "Login"
 ```
 
 ### Insights
 
 ```
-mpq insights --bookmark-id 67890
+mpql insights --bookmark-id 67890
 ```
 
 ### Cohorts
 
 ```
-mpq cohorts
-mpq cohorts --format table
+mpql cohorts
+mpql cohorts --format table
 ```
 
 ### Engage (User Profiles)
 
 ```
-mpq engage
-mpq engage --where 'properties["$email"] == "test@example.com"'
-mpq engage --distinct-id "user123"
+mpql engage
+mpql engage --where 'properties["$email"] == "test@example.com"'
+mpql engage --distinct-id "user123"
 ```
 
 ### Date Formats

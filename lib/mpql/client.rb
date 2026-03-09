@@ -4,9 +4,9 @@ require "net/http"
 require "uri"
 require "json"
 
-module Mpq
+module Mpql
   class Client
-    def initialize(config = Mpq.configuration)
+    def initialize(config = Mpql.configuration)
       @config = config
     end
 

@@ -1,8 +1,8 @@
 # frozen_string_literal: true
 
-require "mpq/formatters/json_formatter"
+require "mpql/formatters/json_formatter"
 
-RSpec.describe Mpq::Formatters::JsonFormatter do
+RSpec.describe Mpql::Formatters::JsonFormatter do
   let(:data) { { "key" => "value", "count" => 42 } }
 
   describe "#render" do

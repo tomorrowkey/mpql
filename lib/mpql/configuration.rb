@@ -2,7 +2,7 @@
 
 require "yaml"
 
-module Mpq
+module Mpql
   class Configuration
     REGIONS = {
       "us" => "https://mixpanel.com",
@@ -38,7 +38,7 @@ module Mpq
     private
 
     def load_config_file
-      config_path = File.expand_path("~/.mpq.yml")
+      config_path = File.expand_path("~/.mpql.yml")
       return unless File.exist?(config_path)
 
       config = YAML.safe_load_file(config_path, permitted_classes: [Symbol])

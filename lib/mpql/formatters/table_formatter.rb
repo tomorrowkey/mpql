@@ -1,20 +1,22 @@
 # frozen_string_literal: true
 
 require "json"
+require "terminal-table"
 require_relative "row_builder"
 
-module Mpq
+module Mpql
   module Formatters
-    class TsvFormatter
+    class TableFormatter
       def initialize(data)
         @builder = RowBuilder.new(data)
       end
 
       def render
-        lines = []
-        lines << @builder.headers.join("\t") if @builder.headers
-        @builder.rows.each { |row| lines << row.map { |v| format_value(v) }.join("\t") }
-        lines.join("\n")
+        table = Terminal::Table.new(
+          headings: @builder.headers,
+          rows: @builder.rows.map { |row| row.map { |v| format_value(v) } }
+        )
+        table.to_s
       end
 
       private
@@ -23,10 +25,8 @@ module Mpq
         case value
         when nil
           ""
-        when String
-          value.gsub("\t", "\\t").gsub("\n", "\\n")
         when Hash, Array
-          JSON.generate(value).gsub("\t", "\\t").gsub("\n", "\\n")
+          JSON.generate(value)
         else
           value.to_s
         end

@@ -22,27 +22,27 @@ Metrics/BlockLength:
 
 Metrics/ClassLength:
   Exclude:
-    - "lib/mpq/cli.rb"
-    - "lib/mpq/formatters/row_builder.rb"
+    - "lib/mpql/cli.rb"
+    - "lib/mpql/formatters/row_builder.rb"
 
 Metrics/MethodLength:
   Exclude:
-    - "lib/mpq/date_parser.rb"
-    - "lib/mpq/formatters/row_builder.rb"
+    - "lib/mpql/date_parser.rb"
+    - "lib/mpql/formatters/row_builder.rb"
 
 Metrics/AbcSize:
   Exclude:
-    - "lib/mpq/date_parser.rb"
-    - "lib/mpq/configuration.rb"
+    - "lib/mpql/date_parser.rb"
+    - "lib/mpql/configuration.rb"
 
 Metrics/CyclomaticComplexity:
   Exclude:
-    - "lib/mpq/configuration.rb"
+    - "lib/mpql/configuration.rb"
 
 Metrics/PerceivedComplexity:
   Exclude:
-    - "lib/mpq/configuration.rb"
+    - "lib/mpql/configuration.rb"
 
 Lint/DuplicateBranch:
   Exclude:
-    - "lib/mpq/cli.rb"
+    - "lib/mpql/cli.rb"

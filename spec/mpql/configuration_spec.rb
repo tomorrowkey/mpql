@@ -1,9 +1,9 @@
 # frozen_string_literal: true
 
-RSpec.describe Mpq::Configuration do
+RSpec.describe Mpql::Configuration do
   before do
     allow(File).to receive(:exist?).and_call_original
-    allow(File).to receive(:exist?).with(File.expand_path("~/.mpq.yml")).and_return(false)
+    allow(File).to receive(:exist?).with(File.expand_path("~/.mpql.yml")).and_return(false)
   end
 
   describe "defaults" do
@@ -55,7 +55,7 @@ RSpec.describe Mpq::Configuration do
       config = described_class.new
       config.secret = "secret"
       config.project_id = "123"
-      expect { config.validate! }.to raise_error(Mpq::ConfigurationError, /USERNAME/)
+      expect { config.validate! }.to raise_error(Mpql::ConfigurationError, /USERNAME/)
     end
 
     it "raises ConfigurationError when secret is missing" do
@@ -63,7 +63,7 @@ RSpec.describe Mpq::Configuration do
       config = described_class.new
       config.username = "user"
       config.project_id = "123"
-      expect { config.validate! }.to raise_error(Mpq::ConfigurationError, /SECRET/)
+      expect { config.validate! }.to raise_error(Mpql::ConfigurationError, /SECRET/)
     end
 
     it "raises ConfigurationError when project_id is missing" do
@@ -71,7 +71,7 @@ RSpec.describe Mpq::Configuration do
       config = described_class.new
       config.username = "user"
       config.secret = "secret"
-      expect { config.validate! }.to raise_error(Mpq::ConfigurationError, /PROJECT_ID/)
+      expect { config.validate! }.to raise_error(Mpql::ConfigurationError, /PROJECT_ID/)
     end
 
     it "does not raise when all credentials are present" do
@@ -101,8 +101,8 @@ RSpec.describe Mpq::Configuration do
   end
 
   describe "config file loading" do
-    it "loads credentials from ~/.mpq.yml" do
-      allow(File).to receive(:exist?).with(File.expand_path("~/.mpq.yml")).and_return(true)
+    it "loads credentials from ~/.mpql.yml" do
+      allow(File).to receive(:exist?).with(File.expand_path("~/.mpql.yml")).and_return(true)
       allow(YAML).to receive(:safe_load_file).and_return({
                                                            "username" => "file_user",
                                                            "secret" => "file_secret",
@@ -120,7 +120,7 @@ RSpec.describe Mpq::Configuration do
     end
 
     it "ENV overrides config file values" do
-      allow(File).to receive(:exist?).with(File.expand_path("~/.mpq.yml")).and_return(true)
+      allow(File).to receive(:exist?).with(File.expand_path("~/.mpql.yml")).and_return(true)
       allow(YAML).to receive(:safe_load_file).and_return({
                                                            "username" => "file_user",
                                                            "secret" => "file_secret"

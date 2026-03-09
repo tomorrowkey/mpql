@@ -2,7 +2,7 @@
 
 require "json"
 
-module Mpq
+module Mpql
   module Formatters
     class JsonFormatter
       def initialize(data, raw: false)

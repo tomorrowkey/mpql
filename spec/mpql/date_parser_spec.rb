@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-RSpec.describe Mpq::DateParser do
+RSpec.describe Mpql::DateParser do
   let(:today) { Date.new(2026, 3, 9) }
 
   before do
@@ -46,11 +46,11 @@ RSpec.describe Mpq::DateParser do
     end
 
     it "raises InputError for invalid format" do
-      expect { described_class.parse("abc") }.to raise_error(Mpq::InputError, /Invalid date format/)
+      expect { described_class.parse("abc") }.to raise_error(Mpql::InputError, /Invalid date format/)
     end
 
     it "raises InputError for empty string" do
-      expect { described_class.parse("") }.to raise_error(Mpq::InputError)
+      expect { described_class.parse("") }.to raise_error(Mpql::InputError)
     end
   end
 end

@@ -1,8 +1,8 @@
 # frozen_string_literal: true
 
-require "mpq/formatters/table_formatter"
+require "mpql/formatters/table_formatter"
 
-RSpec.describe Mpq::Formatters::TableFormatter do
+RSpec.describe Mpql::Formatters::TableFormatter do
   describe "#render" do
     context "with Array of Hashes (cohorts)" do
       let(:data) do

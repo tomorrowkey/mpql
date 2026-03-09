@@ -6,7 +6,7 @@ require_relative "formatters/json_formatter"
 require_relative "formatters/tsv_formatter"
 require_relative "formatters/table_formatter"
 
-module Mpq
+module Mpql
   class CLI < Thor
     # Exit with non-zero status on errors
     def self.exit_on_failure?
@@ -28,11 +28,11 @@ module Mpq
 
       Examples:
 
-        mpq segmentation --event "Signed Up" --from 7d --to today
+        mpql segmentation --event "Signed Up" --from 7d --to today
 
-        mpq segmentation --event "Page View" --from 2026-03-01 --to 2026-03-09 --on "properties.$browser" --unit day
+        mpql segmentation --event "Page View" --from 2026-03-01 --to 2026-03-09 --on "properties.$browser" --unit day
 
-        mpq segmentation --event "Purchase" --from 1m --to today --type unique --format tsv
+        mpql segmentation --event "Purchase" --from 1m --to today --type unique --format tsv
 
       Date formats: yyyy-mm-dd, today, yesterday, Nd (days ago), Nw (weeks ago), Nm (months ago)
     LONGDESC
@@ -52,7 +52,7 @@ module Mpq
         **optional_params(:on, :unit, :where, :type, :limit)
       )
       output(result)
-    rescue Mpq::Error => e
+    rescue Mpql::Error => e
       error_exit(e)
     end
 
@@ -62,9 +62,9 @@ module Mpq
 
       Examples:
 
-        mpq funnels --funnel-id 12345 --from 7d --to today
+        mpql funnels --funnel-id 12345 --from 7d --to today
 
-        mpq funnels --funnel-id 12345 --from 2026-03-01 --to 2026-03-09 --on "properties.$os"
+        mpql funnels --funnel-id 12345 --from 2026-03-01 --to 2026-03-09 --on "properties.$os"
     LONGDESC
     option :funnel_id, type: :numeric, required: true, desc: "Funnel ID"
     option :from, type: :string, required: true, desc: "Start date"
@@ -80,7 +80,7 @@ module Mpq
         **optional_params(:on, :where, :limit)
       )
       output(result)
-    rescue Mpq::Error => e
+    rescue Mpql::Error => e
       error_exit(e)
     end
 
@@ -90,9 +90,9 @@ module Mpq
 
       Examples:
 
-        mpq retention --from 30d --to today
+        mpql retention --from 30d --to today
 
-        mpq retention --from 2026-02-01 --to 2026-03-09 --born-event "Signed Up" --event "Login"
+        mpql retention --from 2026-02-01 --to 2026-03-09 --born-event "Signed Up" --event "Login"
     LONGDESC
     option :from, type: :string, required: true, desc: "Start date"
     option :to, type: :string, required: true, desc: "End date"
@@ -109,7 +109,7 @@ module Mpq
         **optional_params(:born_event, :event, :retention_type, :on, :unit, :interval)
       )
       output(result)
-    rescue Mpq::Error => e
+    rescue Mpql::Error => e
       error_exit(e)
     end
 
@@ -119,7 +119,7 @@ module Mpq
 
       Examples:
 
-        mpq insights --bookmark-id 67890
+        mpql insights --bookmark-id 67890
     LONGDESC
     option :bookmark_id, type: :numeric, required: true, desc: "Insights report bookmark ID"
     def insights
@@ -128,7 +128,7 @@ module Mpq
         **optional_params
       )
       output(result)
-    rescue Mpq::Error => e
+    rescue Mpql::Error => e
       error_exit(e)
     end
 
@@ -138,14 +138,14 @@ module Mpq
 
       Examples:
 
-        mpq cohorts
+        mpql cohorts
 
-        mpq cohorts --format table
+        mpql cohorts --format table
     LONGDESC
     def cohorts
       result = client.cohorts(**optional_params)
       output(result)
-    rescue Mpq::Error => e
+    rescue Mpql::Error => e
       error_exit(e)
     end
 
@@ -155,11 +155,11 @@ module Mpq
 
       Examples:
 
-        mpq engage
+        mpql engage
 
-        mpq engage --where 'properties["$email"] == "test@example.com"'
+        mpql engage --where 'properties["$email"] == "test@example.com"'
 
-        mpq engage --distinct-id "user123"
+        mpql engage --distinct-id "user123"
     LONGDESC
     option :where, type: :string, desc: "Filter expression"
     option :distinct_id, type: :string, desc: "Specific user distinct ID"
@@ -168,13 +168,13 @@ module Mpq
     def engage
       result = client.engage(**optional_params(:where, :distinct_id, :page, :session_id))
       output(result)
-    rescue Mpq::Error => e
+    rescue Mpql::Error => e
       error_exit(e)
     end
 
-    desc "version", "Show mpq version"
+    desc "version", "Show mpql version"
     def version
-      puts Mpq::VERSION
+      puts Mpql::VERSION
     end
 
     private
@@ -185,7 +185,7 @@ module Mpq
     end
 
     def apply_overrides
-      config = Mpq.configuration
+      config = Mpql.configuration
       config.region = options[:region] if options[:region]
       config.project_id = options[:project_id] if options[:project_id]
     end

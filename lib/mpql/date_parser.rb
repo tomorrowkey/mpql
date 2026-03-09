@@ -2,7 +2,7 @@
 
 require "date"
 
-module Mpq
+module Mpql
   module DateParser
     module_function
 
