@@ -15,8 +15,6 @@ Create `~/.mpql.yml`:
 ```yaml
 username: your-service-account-username
 secret: your-service-account-secret
-project_id: "123456"
-region: us  # us, eu, or in
 ```
 
 Or use environment variables:
@@ -24,8 +22,6 @@ Or use environment variables:
 ```
 MIXPANEL_USERNAME=your-service-account-username
 MIXPANEL_SECRET=your-service-account-secret
-MIXPANEL_PROJECT_ID=123456
-MIXPANEL_REGION=us
 ```
 
 ## Usage
@@ -33,44 +29,44 @@ MIXPANEL_REGION=us
 ### Segmentation
 
 ```
-mpql segmentation --event "Signed Up" --from 7d --to today
-mpql segmentation --event "Page View" --from 2026-03-01 --to 2026-03-09 --on "properties.$browser" --unit day
-mpql segmentation --event "Purchase" --from 1m --to today --type unique --format tsv
+mpql segmentation --project-id 123456 --event "Signed Up" --from 7d --to today
+mpql segmentation --project-id 123456 --event "Page View" --from 2026-03-01 --to 2026-03-09 --on "properties.$browser" --unit day
+mpql segmentation --project-id 123456 --event "Purchase" --from 1m --to today --type unique --format tsv
 ```
 
 ### Funnels
 
 ```
-mpql funnels --funnel-id 12345 --from 7d --to today
-mpql funnels --funnel-id 12345 --from 2026-03-01 --to 2026-03-09 --on "properties.$os"
+mpql funnels --project-id 123456 --funnel-id 12345 --from 7d --to today
+mpql funnels --project-id 123456 --funnel-id 12345 --from 2026-03-01 --to 2026-03-09 --on "properties.$os"
 ```
 
 ### Retention
 
 ```
-mpql retention --from 30d --to today
-mpql retention --from 2026-02-01 --to 2026-03-09 --born-event "Signed Up" --event "Login"
+mpql retention --project-id 123456 --from 30d --to today
+mpql retention --project-id 123456 --from 2026-02-01 --to 2026-03-09 --born-event "Signed Up" --event "Login"
 ```
 
 ### Insights
 
 ```
-mpql insights --bookmark-id 67890
+mpql insights --project-id 123456 --bookmark-id 67890
 ```
 
 ### Cohorts
 
 ```
-mpql cohorts
-mpql cohorts --format table
+mpql cohorts --project-id 123456
+mpql cohorts --project-id 123456 --format table
 ```
 
 ### Engage (User Profiles)
 
 ```
-mpql engage
-mpql engage --where 'properties["$email"] == "test@example.com"'
-mpql engage --distinct-id "user123"
+mpql engage --project-id 123456
+mpql engage --project-id 123456 --where 'properties["$email"] == "test@example.com"'
+mpql engage --project-id 123456 --distinct-id "user123"
 ```
 
 ### Date Formats
@@ -90,8 +86,8 @@ mpql engage --distinct-id "user123"
 
 ### Global Options
 
-- `--region` - MixPanel region (`us`, `eu`, `in`)
-- `--project-id` - MixPanel project ID
+- `--project-id` - MixPanel project ID (required)
+- `--region` - MixPanel region (`us`, `eu`, `in`). Defaults to `us`
 
 ## License
 

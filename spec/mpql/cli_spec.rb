@@ -16,10 +16,10 @@ RSpec.describe Mpql::CLI do
     config = Mpql.configuration
     config.username = "test_user"
     config.secret = "test_secret"
-    config.project_id = "12345"
   end
 
   def run_cli(*args)
+    args = args + ["--project-id", "12345"] unless args.include?("--project-id")
     output = StringIO.new
     $stdout = output
     begin
@@ -146,8 +146,8 @@ RSpec.describe Mpql::CLI do
     end
   end
 
-  describe "--project-id override" do
-    it "overrides project_id in configuration" do
+  describe "--project-id" do
+    it "sets project_id in configuration" do
       allow(client).to receive(:cohorts).and_return([])
 
       run_cli("cohorts", "--project-id", "99999")

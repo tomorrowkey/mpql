@@ -19,7 +19,7 @@ module Mpql
                        desc: "Output raw JSON without pretty-printing"
     class_option :region, type: :string, enum: %w[us eu in],
                           desc: "MixPanel region (us, eu, in)"
-    class_option :project_id, type: :string,
+    class_option :project_id, type: :string, required: true,
                               desc: "MixPanel project ID"
 
     desc "segmentation", "Query segmentation data for an event"
@@ -28,11 +28,11 @@ module Mpql
 
       Examples:
 
-        mpql segmentation --event "Signed Up" --from 7d --to today
+        mpql segmentation --project-id 123456 --event "Signed Up" --from 7d --to today
 
-        mpql segmentation --event "Page View" --from 2026-03-01 --to 2026-03-09 --on "properties.$browser" --unit day
+        mpql segmentation --project-id 123456 --event "Page View" --from 2026-03-01 --to 2026-03-09 --on "properties.$browser" --unit day
 
-        mpql segmentation --event "Purchase" --from 1m --to today --type unique --format tsv
+        mpql segmentation --project-id 123456 --event "Purchase" --from 1m --to today --type unique --format tsv
 
       Date formats: yyyy-mm-dd, today, yesterday, Nd (days ago), Nw (weeks ago), Nm (months ago)
     LONGDESC
@@ -62,9 +62,9 @@ module Mpql
 
       Examples:
 
-        mpql funnels --funnel-id 12345 --from 7d --to today
+        mpql funnels --project-id 123456 --funnel-id 12345 --from 7d --to today
 
-        mpql funnels --funnel-id 12345 --from 2026-03-01 --to 2026-03-09 --on "properties.$os"
+        mpql funnels --project-id 123456 --funnel-id 12345 --from 2026-03-01 --to 2026-03-09 --on "properties.$os"
     LONGDESC
     option :funnel_id, type: :numeric, required: true, desc: "Funnel ID"
     option :from, type: :string, required: true, desc: "Start date"
@@ -90,9 +90,9 @@ module Mpql
 
       Examples:
 
-        mpql retention --from 30d --to today
+        mpql retention --project-id 123456 --from 30d --to today
 
-        mpql retention --from 2026-02-01 --to 2026-03-09 --born-event "Signed Up" --event "Login"
+        mpql retention --project-id 123456 --from 2026-02-01 --to 2026-03-09 --born-event "Signed Up" --event "Login"
     LONGDESC
     option :from, type: :string, required: true, desc: "Start date"
     option :to, type: :string, required: true, desc: "End date"
@@ -119,7 +119,7 @@ module Mpql
 
       Examples:
 
-        mpql insights --bookmark-id 67890
+        mpql insights --project-id 123456 --bookmark-id 67890
     LONGDESC
     option :bookmark_id, type: :numeric, required: true, desc: "Insights report bookmark ID"
     def insights
@@ -138,9 +138,9 @@ module Mpql
 
       Examples:
 
-        mpql cohorts
+        mpql cohorts --project-id 123456
 
-        mpql cohorts --format table
+        mpql cohorts --project-id 123456 --format table
     LONGDESC
     def cohorts
       result = client.cohorts(**optional_params)
@@ -155,11 +155,11 @@ module Mpql
 
       Examples:
 
-        mpql engage
+        mpql engage --project-id 123456
 
-        mpql engage --where 'properties["$email"] == "test@example.com"'
+        mpql engage --project-id 123456 --where 'properties["$email"] == "test@example.com"'
 
-        mpql engage --distinct-id "user123"
+        mpql engage --project-id 123456 --distinct-id "user123"
     LONGDESC
     option :where, type: :string, desc: "Filter expression"
     option :distinct_id, type: :string, desc: "Specific user distinct ID"
@@ -187,7 +187,7 @@ module Mpql
     def apply_overrides
       config = Mpql.configuration
       config.region = options[:region] if options[:region]
-      config.project_id = options[:project_id] if options[:project_id]
+      config.project_id = options[:project_id]
     end
 
     def parse_date(value)
