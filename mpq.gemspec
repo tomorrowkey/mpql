@@ -21,4 +21,6 @@ Gem::Specification.new do |spec|
   spec.add_dependency "terminal-table", "~> 3.0"
   spec.add_dependency "thor", "~> 1.3"
   spec.metadata["rubygems_mfa_required"] = "true"
+  spec.metadata["source_code_uri"] = spec.homepage
+  spec.metadata["changelog_uri"] = "#{spec.homepage}/blob/main/CHANGELOG.md"
 end

@@ -4,6 +4,8 @@ AllCops:
   SuggestExtensions: false
   Exclude:
     - "vendor/**/*"
+    - "LICENSE.txt"
+    - "*.md"
 
 Style/StringLiterals:
   EnforcedStyle: double_quotes
