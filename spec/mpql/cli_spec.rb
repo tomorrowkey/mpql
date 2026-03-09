@@ -130,6 +130,23 @@ RSpec.describe Mpql::CLI do
     end
   end
 
+  describe "export" do
+    it "calls client.export with correct params" do
+      allow(Date).to receive(:today).and_return(Date.new(2026, 3, 9))
+      export_data = [
+        { "event" => "ScreenView", "properties" => { "time" => 1_709_000_000 } }
+      ]
+      expect(client).to receive(:export).with(
+        event: "ScreenView",
+        from_date: "2026-03-02",
+        to_date: "2026-03-09"
+      ).and_return(export_data)
+
+      result = run_cli("export", "--event", "ScreenView", "--from", "7d", "--to", "today")
+      expect(JSON.parse(result)).to eq(export_data)
+    end
+  end
+
   describe "version" do
     it "outputs the version" do
       result = run_cli("version")

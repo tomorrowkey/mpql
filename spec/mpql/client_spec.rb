@@ -106,6 +106,41 @@ RSpec.describe Mpql::Client do
     end
   end
 
+  describe "#export" do
+    let(:data_base_url) { "https://data.mixpanel.com" }
+
+    it "sends a GET request and parses JSONL response" do
+      jsonl_body = [
+        '{"event":"ScreenView","properties":{"time":1709000000}}',
+        '{"event":"ScreenView","properties":{"time":1709000001}}'
+      ].join("\n")
+
+      stub = stub_request(:get, "#{data_base_url}/api/2.0/export")
+             .with(
+               query: hash_including(event: '["ScreenView"]', from_date: "2026-03-01", to_date: "2026-03-09",
+                                     project_id: "12345"),
+               basic_auth: %w[test_user test_secret]
+             )
+             .to_return(status: 200, body: jsonl_body)
+
+      result = client.export(event: "ScreenView", from_date: "2026-03-01", to_date: "2026-03-09")
+      expect(stub).to have_been_requested
+      expect(result).to eq([
+                             { "event" => "ScreenView", "properties" => { "time" => 1_709_000_000 } },
+                             { "event" => "ScreenView", "properties" => { "time" => 1_709_000_001 } }
+                           ])
+    end
+
+    it "handles empty response" do
+      stub_request(:get, "#{data_base_url}/api/2.0/export")
+        .with(query: hash_including(event: '["ScreenView"]'))
+        .to_return(status: 200, body: "")
+
+      result = client.export(event: "ScreenView", from_date: "2026-03-01", to_date: "2026-03-09")
+      expect(result).to eq([])
+    end
+  end
+
   describe "error handling" do
     it "raises AuthenticationError on 401" do
       stub_request(:get, "#{base_url}/api/query/segmentation")

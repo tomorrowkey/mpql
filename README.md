@@ -61,6 +61,13 @@ mpql cohorts --project-id 123456
 mpql cohorts --project-id 123456 --format table
 ```
 
+### Export (Raw Event Data)
+
+```
+mpql export --project-id 123456 --event "ScreenView" --from 7d --to today
+mpql export --project-id 123456 --event "Signed Up" --from 2026-03-01 --to 2026-03-09
+```
+
 ### Engage (User Profiles)
 
 ```

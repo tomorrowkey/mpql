@@ -10,6 +10,12 @@ module Mpql
       "in" => "https://in.mixpanel.com"
     }.freeze
 
+    DATA_REGIONS = {
+      "us" => "https://data.mixpanel.com",
+      "eu" => "https://data-eu.mixpanel.com",
+      "in" => "https://data-in.mixpanel.com"
+    }.freeze
+
     attr_accessor :username, :secret, :project_id, :region
 
     def initialize
@@ -24,6 +30,10 @@ module Mpql
 
     def base_url
       REGIONS.fetch(@region, REGIONS["us"])
+    end
+
+    def data_base_url
+      DATA_REGIONS.fetch(@region, DATA_REGIONS["us"])
     end
 
     def validate!

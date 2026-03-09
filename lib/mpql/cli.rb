@@ -172,6 +172,30 @@ module Mpql
       error_exit(e)
     end
 
+    desc "export", "Export raw event data"
+    long_desc <<~LONGDESC
+      Export raw event data for a specific event.
+
+      Examples:
+
+        mpql export --project-id 123456 --event "ScreenView" --from 7d --to today
+
+        mpql export --project-id 123456 --event "Signed Up" --from 2026-03-01 --to 2026-03-09
+    LONGDESC
+    option :event, type: :string, required: true, desc: "Event name"
+    option :from, type: :string, required: true, desc: "Start date"
+    option :to, type: :string, required: true, desc: "End date"
+    def export
+      result = client.export(
+        event: options[:event],
+        from_date: parse_date(options[:from]),
+        to_date: parse_date(options[:to])
+      )
+      output(result)
+    rescue Mpql::Error => e
+      error_exit(e)
+    end
+
     desc "version", "Show mpql version"
     def version
       puts Mpql::VERSION
