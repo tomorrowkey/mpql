@@ -96,6 +96,14 @@ mpql engage --project-id 123456 --distinct-id "user123"
 - `--project-id` - MixPanel project ID (required)
 - `--region` - MixPanel region (`us`, `eu`, `in`). Defaults to `us`
 
+## Release
+
+1. Update the version number in `lib/mpql/version.rb`
+2. Commit the changes
+3. Run `rake release`
+
+This will create a git tag, build the gem, and push it to [rubygems.org](https://rubygems.org).
+
 ## License
 
 MIT License. See [LICENSE.txt](LICENSE.txt) for details.
