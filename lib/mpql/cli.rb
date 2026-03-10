@@ -19,7 +19,7 @@ module Mpql
                        desc: "Output raw JSON without pretty-printing"
     class_option :region, type: :string, enum: %w[us eu in],
                           desc: "MixPanel region (us, eu, in)"
-    class_option :project_id, type: :string, required: true,
+    class_option :project_id, type: :string,
                               desc: "MixPanel project ID"
 
     desc "segmentation", "Query segmentation data for an event"
