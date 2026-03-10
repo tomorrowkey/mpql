@@ -74,6 +74,7 @@ mpql export --project-id 123456 --event "Signed Up" --from 2026-03-01 --to 2026-
 mpql engage --project-id 123456
 mpql engage --project-id 123456 --where 'properties["$email"] == "test@example.com"'
 mpql engage --project-id 123456 --distinct-id "user123"
+mpql engage --project-id 123456 --distinct-id "user123" "user456" "user789"
 ```
 
 ### Date Formats

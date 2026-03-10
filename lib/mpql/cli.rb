@@ -160,13 +160,23 @@ module Mpql
         mpql engage --project-id 123456 --where 'properties["$email"] == "test@example.com"'
 
         mpql engage --project-id 123456 --distinct-id "user123"
+
+        mpql engage --project-id 123456 --distinct-id "user123" "user456" "user789"
     LONGDESC
     option :where, type: :string, desc: "Filter expression"
-    option :distinct_id, type: :string, desc: "Specific user distinct ID"
+    option :distinct_id, type: :array, desc: "User distinct ID(s)"
     option :page, type: :numeric, desc: "Result page number (starting from 0)"
     option :session_id, type: :string, desc: "Session ID for pagination"
     def engage
-      result = client.engage(**optional_params(:where, :distinct_id, :page, :session_id))
+      params = optional_params(:where, :page, :session_id)
+      distinct_ids = options[:distinct_id]
+      if distinct_ids && distinct_ids.length == 1
+        params[:distinct_id] = distinct_ids.first
+      elsif distinct_ids && distinct_ids.length > 1
+        where_clause = %(properties["$distinct_id"] in #{JSON.generate(distinct_ids)})
+        params[:where] = params[:where] ? "(#{params[:where]}) and (#{where_clause})" : where_clause
+      end
+      result = client.engage(**params)
       output(result)
     rescue Mpql::Error => e
       error_exit(e)

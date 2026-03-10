@@ -128,6 +128,30 @@ RSpec.describe Mpql::CLI do
 
       run_cli("engage", "--where", 'properties["$email"] == "test@example.com"')
     end
+
+    it "passes single distinct_id directly" do
+      expect(client).to receive(:engage).with(
+        distinct_id: "user123"
+      ).and_return({ "results" => [] })
+
+      run_cli("engage", "--distinct-id", "user123")
+    end
+
+    it "converts multiple distinct_ids to where clause" do
+      expect(client).to receive(:engage).with(
+        where: 'properties["$distinct_id"] in ["user123","user456"]'
+      ).and_return({ "results" => [] })
+
+      run_cli("engage", "--distinct-id", "user123", "user456")
+    end
+
+    it "combines multiple distinct_ids with existing where clause" do
+      expect(client).to receive(:engage).with(
+        where: '(properties["$email"] == "test@example.com") and (properties["$distinct_id"] in ["user123","user456"])'
+      ).and_return({ "results" => [] })
+
+      run_cli("engage", "--where", 'properties["$email"] == "test@example.com"', "--distinct-id", "user123", "user456")
+    end
   end
 
   describe "export" do
