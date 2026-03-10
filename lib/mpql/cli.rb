@@ -173,7 +173,8 @@ module Mpql
       if distinct_ids && distinct_ids.length == 1
         params[:distinct_id] = distinct_ids.first
       elsif distinct_ids && distinct_ids.length > 1
-        where_clause = %(properties["$distinct_id"] in #{JSON.generate(distinct_ids)})
+        conditions = distinct_ids.map { |id| %(properties["$distinct_id"] == "#{id}") }
+        where_clause = conditions.join(" or ")
         params[:where] = params[:where] ? "(#{params[:where]}) and (#{where_clause})" : where_clause
       end
       result = client.engage(**params)
